@@ -1,0 +1,192 @@
+---
+const products = [
+  {
+    icon: '&#x1F490;',
+    title: 'Ramos',
+    description: 'Ramos frescos y coloridos perfectos para regalar en cualquier ocasi\u00f3n especial.',
+    price: 'Desde $35',
+  },
+  {
+    icon: '&#x1F338;',
+    title: 'Arreglos Florales',
+    description: 'Composiciones art\u00edsticas en bases elegantes que decoran y transforman espacios.',
+    price: 'Desde $50',
+  },
+  {
+    icon: '&#x1F33B;',
+    title: 'Coronas',
+    description: 'Coronas decorativas y conmemorativas elaboradas con las flores m\u00e1s selectas.',
+    price: 'Desde $65',
+  },
+  {
+    icon: '&#x1F331;',
+    title: 'Plantas',
+    description: 'Plantas de interior y exterior que llenan de vida y frescura tu hogar u oficina.',
+    price: 'Desde $25',
+  },
+  {
+    icon: '&#x1F339;',
+    title: 'Bouquets de Novia',
+    description: 'Bouquets rom\u00e1nticos dise\u00f1ados especialmente para el d\u00eda m\u00e1s importante.',
+    price: 'Desde $80',
+  },
+  {
+    icon: '&#x1F33C;',
+    title: 'Centros de Mesa',
+    description: 'Centros de mesa elegantes para eventos, cenas y celebraciones inolvidables.',
+    price: 'Desde $45',
+  },
+];
+---
+
+<section class="products" id="productos">
+  <div class="container">
+    <div class="section-divider"><span>&#10047;</span></div>
+    <h2 class="section-title">Nuestros Productos</h2>
+    <p class="section-subtitle">
+      Cada creaci&oacute;n es &uacute;nica, elaborada con flores frescas seleccionadas
+      y el cuidado artesanal que nos caracteriza.
+    </p>
+
+    <div class="products-grid fade-in">
+      {products.map((product) => (
+        <article class="product-card stagger">
+          <div class="product-icon">
+            <span set:html={product.icon} />
+          </div>
+          <h3 class="product-title">{product.title}</h3>
+          <p class="product-desc">{product.description}</p>
+          <div class="product-footer">
+            <span class="product-price">{product.price}</span>
+            <a href="#contacto" class="product-link">
+              Pedir
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+            </a>
+          </div>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .products {
+    padding: 100px 0;
+    background: var(--color-white);
+  }
+
+  .products-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 28px;
+  }
+
+  .product-card {
+    background: var(--color-cream);
+    border-radius: var(--radius-md);
+    padding: 36px 28px 28px;
+    transition: all 0.4s ease;
+    position: relative;
+    overflow: hidden;
+    border: 1px solid transparent;
+  }
+
+  .product-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, var(--color-primary-light), var(--color-primary), var(--color-primary-light));
+    opacity: 0;
+    transition: opacity 0.4s ease;
+  }
+
+  .product-card:hover {
+    transform: translateY(-6px);
+    box-shadow: var(--shadow-lg);
+    border-color: var(--color-border);
+  }
+
+  .product-card:hover::before {
+    opacity: 1;
+  }
+
+  .product-icon {
+    width: 56px;
+    height: 56px;
+    background: rgba(212, 119, 107, 0.1);
+    border-radius: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.6rem;
+    margin-bottom: 20px;
+    transition: transform 0.4s ease;
+  }
+
+  .product-card:hover .product-icon {
+    transform: scale(1.1) rotate(-5deg);
+  }
+
+  .product-title {
+    font-size: 1.25rem;
+    font-weight: 600;
+    margin-bottom: 10px;
+    color: var(--color-text);
+  }
+
+  .product-desc {
+    font-size: 0.92rem;
+    color: var(--color-text-light);
+    line-height: 1.7;
+    margin-bottom: 20px;
+  }
+
+  .product-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-top: 16px;
+    border-top: 1px solid var(--color-border);
+  }
+
+  .product-price {
+    font-family: var(--font-heading);
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: var(--color-primary);
+  }
+
+  .product-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 0.85rem;
+    font-weight: 400;
+    color: var(--color-accent);
+    transition: all var(--transition);
+  }
+
+  .product-link:hover {
+    color: var(--color-accent-dark);
+    gap: 10px;
+  }
+
+  @media (max-width: 900px) {
+    .products-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  @media (max-width: 560px) {
+    .products-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .products {
+      padding: 70px 0;
+    }
+  }
+</style>

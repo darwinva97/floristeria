@@ -1,0 +1,141 @@
+---
+const occasions = [
+  {
+    icon: '&#x1F382;',
+    title: 'Cumplea\u00f1os',
+    description: 'Sorprende con un regalo floral que exprese lo especial que es ese d\u00eda.',
+    color: '#D4776B',
+    bg: 'rgba(212,119,107,0.08)',
+  },
+  {
+    icon: '&#x1F492;',
+    title: 'Bodas',
+    description: 'Decoraci\u00f3n floral integral para hacer tu boda un sue\u00f1o hecho realidad.',
+    color: '#C0625A',
+    bg: 'rgba(192,98,90,0.08)',
+  },
+  {
+    icon: '&#x1F495;',
+    title: 'Aniversarios',
+    description: 'Celebra el amor con arreglos rom\u00e1nticos que hablan desde el coraz\u00f3n.',
+    color: '#7BA05B',
+    bg: 'rgba(123,160,91,0.08)',
+  },
+  {
+    icon: '&#x1F54A;',
+    title: 'Condolencias',
+    description: 'Arreglos respetuosos y elegantes para acompa\u00f1ar en momentos dif\u00edciles.',
+    color: '#8B7D7D',
+    bg: 'rgba(139,125,125,0.08)',
+  },
+];
+---
+
+<section class="occasions" id="ocasiones">
+  <div class="container">
+    <div class="section-divider"><span>&#10047;</span></div>
+    <h2 class="section-title">Para Cada Ocasi&oacute;n</h2>
+    <p class="section-subtitle">
+      Sea cual sea el momento, tenemos la composici&oacute;n floral perfecta
+      para expresar tus sentimientos.
+    </p>
+
+    <div class="occasions-grid fade-in">
+      {occasions.map((occ) => (
+        <div class="occasion-card stagger">
+          <div class="occasion-icon" style={`background: ${occ.bg};`}>
+            <span set:html={occ.icon} />
+          </div>
+          <h3 class="occasion-title">{occ.title}</h3>
+          <p class="occasion-desc">{occ.description}</p>
+          <a href="#contacto" class="occasion-link" style={`color: ${occ.color};`}>
+            Explorar opciones &rarr;
+          </a>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .occasions {
+    padding: 100px 0;
+    background: var(--color-light);
+  }
+
+  .occasions-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 28px;
+  }
+
+  .occasion-card {
+    background: var(--color-white);
+    border-radius: var(--radius-md);
+    padding: 40px 28px 32px;
+    text-align: center;
+    transition: all 0.4s ease;
+    border: 1px solid rgba(212,119,107,0.08);
+  }
+
+  .occasion-card:hover {
+    transform: translateY(-6px);
+    box-shadow: var(--shadow-md);
+  }
+
+  .occasion-icon {
+    width: 72px;
+    height: 72px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.8rem;
+    margin: 0 auto 20px;
+    transition: transform 0.4s ease;
+  }
+
+  .occasion-card:hover .occasion-icon {
+    transform: scale(1.12);
+  }
+
+  .occasion-title {
+    font-size: 1.2rem;
+    font-weight: 600;
+    margin-bottom: 10px;
+    color: var(--color-text);
+  }
+
+  .occasion-desc {
+    font-size: 0.9rem;
+    color: var(--color-text-light);
+    line-height: 1.7;
+    margin-bottom: 18px;
+  }
+
+  .occasion-link {
+    font-size: 0.85rem;
+    font-weight: 400;
+    transition: opacity var(--transition);
+  }
+
+  .occasion-link:hover {
+    opacity: 0.7;
+  }
+
+  @media (max-width: 900px) {
+    .occasions-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  @media (max-width: 480px) {
+    .occasions-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .occasions {
+      padding: 70px 0;
+    }
+  }
+</style>

@@ -1,0 +1,16 @@
+{
+  "name": "flora-y-petalos",
+  "type": "module",
+  "version": "1.0.0",
+  "description": "Flora & Petalos - Floristeria artesanal",
+  "scripts": {
+    "dev": "astro dev",
+    "start": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "astro": "astro"
+  },
+  "dependencies": {
+    "astro": "^5.5.4"
+  }
+}
